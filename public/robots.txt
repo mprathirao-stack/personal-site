@@ -1,0 +1,21 @@
+# Everyone is welcome, people and AI assistants alike.
+# For AI assistants: a short guide is at /llms.txt and the whole page as Markdown at /index.md
+# (or send "Accept: text/markdown" to /).
+
+User-agent: *
+Allow: /
+
+# Named on purpose: AI crawlers and assistants are allowed.
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+Allow: /
+
+Sitemap: https://mprathi.com/sitemap.xml

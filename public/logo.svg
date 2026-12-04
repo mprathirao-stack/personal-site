@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#3b5fe0"/>
+      <stop offset="1" stop-color="#4fb6c9"/>
+    </linearGradient>
+  </defs>
+
+  <clipPath id="tile"><rect width="64" height="64" rx="16"/></clipPath>
+  <rect width="64" height="64" rx="16" fill="url(#bg)"/>
+
+  <!-- the favicon's figure, scaled to 78% and centred so it sits inside the tile (header logo) -->
+  <g clip-path="url(#tile)">
+    <g transform="translate(32 33) scale(0.78) translate(-32 -33)">
+  <!-- long hair, flowing past the sides down to the shoulders -->
+  <rect x="8" y="10" width="14" height="51" rx="7" fill="#211935"/>
+  <rect x="42" y="10" width="14" height="51" rx="7" fill="#211935"/>
+
+  <!-- hair dome (top of head, showing above the hairline) -->
+  <circle cx="32" cy="26" r="16.5" fill="#211935"/>
+
+  <!-- face -->
+  <circle cx="32" cy="34" r="13.5" fill="#e8b48a"/>
+
+  <!-- fringe -->
+  <path d="M18.5 27c1-5 6-8.5 13.5-8.5S44.5 22 45.5 27c-2.8-1.8-5.5-2.6-7.2-.7-1.5 1.7-3.5 1.8-4.3-.1-.8 1.9-2.8 1.8-4.3.1-1.7-1.9-4.4-1.1-7.2.7z" fill="#211935"/>
+
+  <!-- glasses -->
+  <g stroke="#1a1530" stroke-width="2.6" stroke-linecap="round" fill="none">
+    <circle cx="25" cy="35" r="6.2" fill="#eaf6ff" fill-opacity="0.7"/>
+    <circle cx="39" cy="35" r="6.2" fill="#eaf6ff" fill-opacity="0.7"/>
+    <path d="M31.2 34h1.6"/>
+    <path d="M18.8 33.5 14.5 33"/>
+    <path d="M45.2 33.5 49.5 33"/>
+  </g>
+
+  <!-- eyes -->
+  <circle cx="25" cy="35.5" r="1.7" fill="#1a1530"/>
+  <circle cx="39" cy="35.5" r="1.7" fill="#1a1530"/>
+
+  <!-- smile -->
+  <path d="M27.5 42c2.3 1.9 6.7 1.9 9 0" stroke="#7a4a35" stroke-width="2.1" fill="none" stroke-linecap="round"/>
+    </g>
+  </g>
+</svg>
