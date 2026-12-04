@@ -7,6 +7,8 @@ import { TechChip, TechIcon } from "@/components/tech-icon"
 import { codeOnGitHub, github, laurels, profile, technology, toolsILove } from "@/data/profile"
 
 const repoUrl = (name: string) => `https://github.com/${github.login}/${name}`
+/** "https://s3.mprathi.com" → "s3.mprathi.com", the address shown on the button. */
+const hostOf = (url: string) => new URL(url).host
 
 /** The technical side, after the business case: the tools she uses, then code she has built. */
 export function Technology() {
@@ -177,33 +179,34 @@ export function Technology() {
 
       <div className="mt-8 grid gap-5 sm:grid-cols-2">
         {codeOnGitHub.map((repo) => (
-          <a
+          <article
             key={repo.name}
-            href={repoUrl(repo.name)}
-            target="_blank"
-            rel="noreferrer"
-            className="group flex flex-col overflow-hidden rounded-3xl border border-border/60 bg-card transition-all duration-300 hover:border-primary/30 hover:shadow-lg hover:shadow-primary/10 focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+            className="group flex flex-col overflow-hidden rounded-3xl border border-border/60 bg-card transition-all duration-300 hover:border-primary/30 hover:shadow-lg hover:shadow-primary/10"
           >
-            <div className="overflow-hidden border-b border-border/60">
+            <a
+              href={repo.liveUrl}
+              target="_blank"
+              rel="noreferrer"
+              tabIndex={-1}
+              aria-hidden="true"
+              className="overflow-hidden border-b border-border/60"
+            >
               <img
                 src={`/code/${repo.name}.webp`}
-                alt={`${repo.title}: ${repo.kind}`}
+                alt=""
                 width={960}
                 height={480}
                 loading="lazy"
                 className="aspect-[2/1] w-full object-cover"
               />
-            </div>
+            </a>
             <div className="flex flex-1 flex-col gap-3 p-6">
               <p className="text-[11px] font-semibold tracking-[0.12em] text-primary uppercase">
                 {repo.kind}
               </p>
-              <h3 className="flex items-center gap-1.5 font-heading text-lg font-semibold tracking-tight">
-                {repo.title}
-                <ArrowUpRight className="size-4 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-              </h3>
+              <h3 className="font-heading text-lg font-semibold tracking-tight">{repo.title}</h3>
               <p className="text-sm leading-relaxed text-muted-foreground">{repo.description}</p>
-              <div className="mt-auto flex flex-wrap gap-1.5 pt-2">
+              <div className="flex flex-wrap gap-1.5 pt-1">
                 {repo.stack.map((tech) => (
                   <TechChip
                     key={tech}
@@ -212,8 +215,31 @@ export function Technology() {
                   />
                 ))}
               </div>
+              <div className="mt-auto flex flex-wrap gap-2 pt-3">
+                <a
+                  href={repo.liveUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={`${repo.title}: live demo at ${hostOf(repo.liveUrl)}`}
+                  className="inline-flex items-center gap-1.5 rounded-full bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:outline-none"
+                >
+                  Live demo · {hostOf(repo.liveUrl)}
+                  <ArrowUpRight className="size-3.5" />
+                </a>
+                <a
+                  href={repoUrl(repo.name)}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={`${repo.title}: code on GitHub`}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-border px-4 py-2 text-sm transition-colors hover:border-foreground/30 hover:bg-muted focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:outline-none"
+                >
+                  <GithubIcon className="size-4" />
+                  Code on GitHub
+                  <ArrowUpRight className="size-3.5" />
+                </a>
+              </div>
             </div>
-          </a>
+          </article>
         ))}
       </div>
     </section>

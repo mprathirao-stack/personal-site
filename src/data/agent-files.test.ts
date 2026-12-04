@@ -16,6 +16,7 @@ describe("llms.txt", () => {
   test("names every job and every code sample, and the date", () => {
     for (const job of experience) expect(txt).toContain(job.org)
     for (const repo of codeOnGitHub) expect(txt).toContain(`/${repo.name})`)
+    for (const repo of codeOnGitHub) expect(txt).toContain(`Live demo: ${repo.liveUrl}`)
     expect(txt).toContain(DAY)
   })
   test("points people to the contact form, not an email address", () => {

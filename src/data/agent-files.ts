@@ -68,7 +68,8 @@ export function llmsTxt(updated: string): string {
     "Small working projects that show hands-on technical fluency.",
     "",
     ...codeOnGitHub.map(
-      (r) => `- [${r.title}](${repoUrl(r.name)}): ${r.description} Built with ${r.stack.join(", ")}.`,
+      (r) =>
+        `- [${r.title}](${repoUrl(r.name)}): ${r.description} Built with ${r.stack.join(", ")}. Live demo: ${r.liveUrl}`,
     ),
     "",
     "## Education and certification",
@@ -134,7 +135,8 @@ export function profileMarkdown(updated: string): string {
     "## Projects I've built (code on GitHub)",
     "",
     ...codeOnGitHub.map(
-      (r) => `- [${r.title}](${repoUrl(r.name)}): ${r.description} Built with ${r.stack.join(", ")}.`,
+      (r) =>
+        `- [${r.title}](${repoUrl(r.name)}): ${r.description} Built with ${r.stack.join(", ")}. Live demo: ${r.liveUrl}`,
     ),
     "",
     "## Technology",
@@ -204,6 +206,7 @@ export function profileJsonLd(updated: string): object {
       name: r.name,
       description: r.description,
       codeRepository: repoUrl(r.name),
+      url: r.liveUrl,
       author: { "@id": person },
     })),
   }

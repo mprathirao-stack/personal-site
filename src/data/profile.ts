@@ -180,7 +180,7 @@ export const toolsILove: { name: string; href: string; why: string }[] = [
   },
 ]
 
-// Public code samples on GitHub: the "Projects I've built" section, /llms.txt, /index.md and the
+// Public code samples on GitHub, each with a live demo: the "Projects I've built" section, /llms.txt, /index.md and the
 // page's structured data. Images are each repo's social preview (public/code/).
 export type CodeSample = {
   name: string // the repo name
@@ -188,6 +188,7 @@ export type CodeSample = {
   kind: string // the kind of role it speaks to
   description: string
   stack: string[]
+  liveUrl: string // the running demo
 }
 
 export const codeOnGitHub: CodeSample[] = [
@@ -198,6 +199,7 @@ export const codeOnGitHub: CodeSample[] = [
     description:
       "Attributes S3 storage spend to owners and teams, flags over-budget teams and overdue reviews, and routes cleanups through approval. Synthetic data.",
     stack: ["TypeScript", "Bun", "TanStack Start", "React"],
+    liveUrl: "https://s3.mprathi.com",
   },
   {
     name: "payment-reconciliation",
@@ -206,6 +208,7 @@ export const codeOnGitHub: CodeSample[] = [
     description:
       "Matches a payment processor export against the general ledger, explains every break, and keeps an audit trail. Synthetic data.",
     stack: ["Python", "Polars", "DuckDB", "marimo"],
+    liveUrl: "https://recon.mprathi.com",
   },
   {
     name: "jd-resume-gap-map",
@@ -214,6 +217,7 @@ export const codeOnGitHub: CodeSample[] = [
     description:
       "Paste a job description and a résumé to see which requirements are covered, partly covered or missing, with the evidence for each.",
     stack: ["TypeScript", "Workers AI", "Cloudflare"],
+    liveUrl: "https://gapmap.mprathi.com",
   },
   {
     name: "ghost-job-detector",
@@ -222,6 +226,7 @@ export const codeOnGitHub: CodeSample[] = [
     description:
       "Paste a job posting and get a ghost-job risk score, with a plain-English reason behind every red flag.",
     stack: ["TypeScript", "React", "Explainable rules"],
+    liveUrl: "https://ghostjobs.mprathi.com",
   },
 ]
 
