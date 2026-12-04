@@ -12,8 +12,8 @@
     "directory": "dist",
     "binding": "ASSETS",
     "not_found_handling": "single-page-application",
-    // The worker answers these itself, so AI tools that ask for Markdown get it.
-    "run_worker_first": ["/", "/index.html", "/index.md", "/llms.txt"]
+    // The worker answers these itself: the contact form API, and the pages AI tools may ask for as Markdown.
+    "run_worker_first": ["/", "/index.html", "/index.md", "/llms.txt", "/api/*"]
   },
   // Contact-form email. The recipient is the CONTACT_TO secret (`wrangler secret put CONTACT_TO`),
   // so no address is in the code; it must be a verified address under Email Routing.
