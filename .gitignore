@@ -31,3 +31,6 @@ dist-ssr
 
 # Local assistant notes
 CLAUDE.md
+
+# cf build output and generated types
+.cloudflare

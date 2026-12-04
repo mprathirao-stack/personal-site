@@ -52,14 +52,11 @@ curl https://mprathi.com/llms.txt                      # the short guide
 
 ```bash
 bun install
-bun run dev      # http://localhost:5173
+bun run dev      # the site and its Worker together, contact API included
 ```
 
 Other commands: `bun test` (tests for the AI files and the Markdown check), `bun run lint`, and
-`bun run build` (type-check, build, pre-render into `dist/`).
-
-The contact form's `/api/contact` route exists only in the Worker. To try it locally, run
-`bun run build && bunx wrangler dev`.
+`bun run build` (type-check, then build the page and the Worker into `.cloudflare/output/`).
 
 ## How it works
 
@@ -67,14 +64,14 @@ The contact form's `/api/contact` route exists only in the Worker. To try it loc
 Browser ──► Cloudflare Worker (worker/index.ts)
               ├─ POST /api/contact     → validates the form, sends an email (SEND_EMAIL binding → CONTACT_TO secret)
               ├─ / with Accept: text/markdown → serves index.md
-              └─ everything else       → static assets from dist/ (ASSETS binding)
+              └─ everything else       → static assets (ASSETS binding)
 ```
 
 - `src/`: the React app. Sections are in `src/components/sections/`, and content is in `src/data/profile.ts`.
 - `src/data/agent-files.ts`: builds `llms.txt`, `index.md` and the JSON-LD from the profile data (tested).
-- `scripts/prerender.mjs`: renders the page to static HTML at build time.
+- `vite.config.ts`: one Vite build for the page and the Worker (Cloudflare's Vite plugin), plus two small plugins: one writes the AI files, the other pre-renders the page into `index.html`.
 - `worker/index.ts`: the Worker. It handles the contact route, picks Markdown or HTML from the `Accept` header, and adds `Vary: Accept` so caches keep the two apart.
-- `wrangler.jsonc`: Worker settings: the custom domains, the assets binding and the email binding.
+- `cloudflare.config.ts`: Worker settings: the custom domains, the assets binding, the email binding and the `CONTACT_TO` secret.
 
 ## Deploy
 
@@ -82,13 +79,13 @@ One-time setup: verify the destination address under **Email → Email Routing**
 dashboard, then store it as a secret:
 
 ```bash
-bunx wrangler secret put CONTACT_TO
+cf workers secrets update CONTACT_TO --worker mprathi --text <address>
 ```
 
 After that:
 
 ```bash
-bun run deploy   # build, then wrangler deploy (uploads the assets and the Worker, attaches the domains)
+bun run deploy   # type-check, then cf deploy (builds, uploads the assets and the Worker, attaches the domains)
 ```
 
 ## License
